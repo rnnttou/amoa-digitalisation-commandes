@@ -1,0 +1,159 @@
+﻿Issue Id,Issue Type,Summary,Description,Priority,Labels,Story Points,Parent
+101,Epic,E1 - Accès et comptes,"Authentification, comptes clients et habilitations.",Medium,,,
+102,Epic,E2 - Catalogue et tarifs,"Consultation du catalogue, prix négociés, recherche.",Medium,,,
+103,Epic,E3 - Prise de commande,"Création, modification et réutilisation des commandes (portail et terrain).",Medium,,,
+104,Epic,E4 - Contrôles et validation,"Contrôle stock/crédit, confirmation et gestion des exceptions.",Medium,,,
+105,Epic,E5 - Préparation et livraison,"Planification, picking, suivi et preuve de livraison.",Medium,,,
+106,Epic,E6 - Facturation et litiges,Facture automatique et traitement des écarts.,Medium,,,
+107,Epic,E7 - Pilotage et intégration,Interface ERP et tableau de bord des indicateurs.,Medium,,,
+1,Story,US-001 - Se connecter de façon sécurisée,"En tant que distributeur (client), je veux me connecter au portail avec mon identifiant et mon mot de passe afin de accéder à mes données de commande en toute sécurité.
+
+Critères d'acceptation :
+* Étant donné un compte actif, quand je saisis des identifiants valides, alors j'accède à mon espace en moins de 3 s.
+* Quand je saisis 5 fois un mot de passe erroné, alors le compte est verrouillé 15 min et je suis notifié par e-mail.
+* Quand je demande la réinitialisation, alors je reçois un lien valable 1 h à usage unique.",Highest,MoSCoW-Must MVP,3,101
+2,Story,US-002 - Gérer les comptes clients et les droits,"En tant que gestionnaire ADV, je veux créer des comptes clients et attribuer des rôles (acheteur, valideur, lecture seule) afin de que chaque utilisateur n'accède qu'aux actions autorisées.
+
+Critères d'acceptation :
+* Étant donné un client, quand je crée un utilisateur avec le rôle « acheteur », alors il peut créer mais pas valider une commande au-dessus du seuil défini.
+* Quand je désactive un compte, alors ses sessions sont fermées immédiatement.
+* Chaque modification de droits est journalisée (qui, quand, quoi).",High,MoSCoW-Should Release-2,5,101
+3,Story,US-003 - Consulter le catalogue avec disponibilité,"En tant que distributeur (client), je veux consulter le catalogue produits avec le statut de disponibilité (en stock, limité, rupture) afin de choisir des produits que je pourrai effectivement recevoir.
+
+Critères d'acceptation :
+* Quand j'ouvre le catalogue, alors chaque produit affiche photo, référence, format/conditionnement et disponibilité.
+* La disponibilité est synchronisée avec l'ERP avec un décalage maximal de 15 min.
+* Un produit en rupture est affiché mais non ajoutable au panier (ou avec avertissement selon paramétrage).",Highest,MoSCoW-Must MVP,5,102
+4,Story,US-004 - Afficher mes prix négociés et promotions,"En tant que distributeur (client), je veux voir mes prix nets, remises et promotions en cours afin de connaître le montant exact de ma commande avant validation.
+
+Critères d'acceptation :
+* Étant donné un client avec grille tarifaire spécifique, alors le prix affiché est celui de sa grille, identique à celui facturé.
+* Une promotion active affiche sa date de fin et s'applique automatiquement au panier.
+* Aucun prix d'un autre client n'est jamais visible.",Highest,MoSCoW-Must MVP,5,102
+5,Story,US-005 - Rechercher et filtrer le catalogue,"En tant que distributeur (client), je veux rechercher par mot-clé, référence, marque, famille et format afin de retrouver un produit en moins de 10 secondes.
+
+Critères d'acceptation :
+* Quand je saisis 3 caractères, alors des suggestions apparaissent en moins de 1 s.
+* Je peux combiner au moins 3 filtres (marque, famille, format).
+* Une recherche sans résultat propose des produits proches ou l'historique d'achat.",High,MoSCoW-Should Release-2,3,102
+6,Story,US-006 - Créer une commande en ligne,"En tant que distributeur (client), je veux composer un panier, choisir la date de livraison souhaitée et valider ma commande afin de passer commande 24h/24 sans appeler ni envoyer d'e-mail.
+
+Critères d'acceptation :
+* Quand j'ajoute des produits, alors les quantités sont contrôlées par multiples de conditionnement (ex. colis de 6, palette).
+* Quand je valide, alors un numéro de commande unique est généré et la commande est enregistrée en moins de 2 s.
+* Le panier est sauvegardé automatiquement si je quitte la page.
+* Une commande passée hors horaires est prise en compte avec la date de livraison la plus proche possible.",Highest,MoSCoW-Must MVP,8,103
+7,Story,US-007 - Recommander depuis l'historique,"En tant que distributeur (client), je veux dupliquer une commande précédente en un clic afin de gagner du temps sur mes commandes récurrentes.
+
+Critères d'acceptation :
+* Quand je clique sur « Recommander », alors le panier est prérempli avec les mêmes lignes.
+* Les produits devenus indisponibles ou dont le prix a changé sont signalés avant validation.
+* L'historique conserve au moins 24 mois de commandes.",Highest,MoSCoW-Must MVP,3,103
+8,Story,US-008 - Programmer des commandes récurrentes,"En tant que distributeur (client), je veux planifier une commande type à fréquence fixe (hebdomadaire, mensuelle) afin de automatiser mes réapprovisionnements réguliers.
+
+Critères d'acceptation :
+* Quand je crée un modèle récurrent, alors une commande est générée automatiquement 48 h avant la date de livraison.
+* Je reçois une notification et peux modifier ou annuler la commande jusqu'à J-1 midi.
+* Une commande récurrente est soumise aux mêmes contrôles stock et crédit.",Medium,MoSCoW-Could Release-3,5,103
+9,Story,US-009 - Saisir une commande pour un client depuis le terrain,"En tant que commercial terrain, je veux saisir une commande sur tablette/mobile chez le client, y compris hors connexion afin de supprimer le carnet papier et la ressaisie par l'ADV.
+
+Critères d'acceptation :
+* Étant donné une absence de réseau, quand je saisis une commande, alors elle est stockée localement et synchronisée dès le retour de la connexion.
+* La commande saisie suit le même flux de contrôle que celle du portail.
+* Le client reçoit une confirmation par e-mail/SMS.",High,MoSCoW-Should Release-2,8,103
+10,Story,US-010 - Modifier ou annuler une commande avant préparation,"En tant que distributeur (client), je veux modifier ou annuler ma commande tant qu'elle n'est pas en préparation afin de corriger une erreur sans appeler l'ADV.
+
+Critères d'acceptation :
+* Étant donné une commande au statut « Confirmée », quand je la modifie, alors les contrôles stock/crédit sont rejoués.
+* Étant donné une commande « En préparation », alors la modification est refusée avec un message expliquant la marche à suivre.
+* Chaque modification est historisée et notifiée à l'entrepôt.",High,MoSCoW-Should Release-2,3,103
+11,Story,US-011 - Gérer les consignes et emballages,"En tant que distributeur (client), je veux voir et déclarer les consignes (fûts, casiers, palettes) à reprendre avec ma commande afin de que ma comptabilité de consignes soit juste.
+
+Critères d'acceptation :
+* Le panier affiche le montant de consigne par ligne et en total.
+* Je peux déclarer des emballages vides à reprendre à la livraison.
+* Le solde de consignes du client est consultable et rapproché de la facture.",High,MoSCoW-Should Release-2,5,103
+12,Story,US-012 - Contrôler automatiquement le stock à la validation,"En tant que gestionnaire ADV, je veux que le système vérifie le stock disponible dès la validation de la commande afin de ne plus découvrir les ruptures après coup.
+
+Critères d'acceptation :
+* Quand le client valide, alors le stock est interrogé en temps réel et les quantités sont réservées pour les lignes disponibles.
+* Une ligne en rupture déclenche un statut d'exception sans bloquer le reste de la commande.
+* La réservation expire si la commande n'est pas confirmée sous 30 min.",Highest,MoSCoW-Must MVP,5,104
+13,Story,US-013 - Contrôler automatiquement l'encours et le plafond de crédit,"En tant que gestionnaire ADV, je veux que le système compare le montant de la commande à l'encours et au plafond autorisé afin de limiter le risque d'impayé sans traitement manuel systématique.
+
+Critères d'acceptation :
+* Quand encours + commande ≤ plafond et sans impayé échu, alors la commande est validée automatiquement.
+* Dans le cas contraire, la commande passe en « En attente de validation ADV » avec le motif.
+* Le client voit un message clair sans détail sensible sur son encours.",Highest,MoSCoW-Must MVP,5,104
+14,Story,US-014 - Proposer substitution ou livraison partielle,"En tant que distributeur (client), je veux recevoir une proposition de produit de substitution ou de livraison partielle en cas de rupture afin de ne pas perdre ma commande entière.
+
+Critères d'acceptation :
+* Quand une ligne est en rupture, alors le portail propose jusqu'à 3 substituts paramétrés ou une livraison partielle.
+* Je peux accepter/refuser chaque proposition en ligne ; sans réponse sous 4 h ouvrées, l'ADV est alertée.
+* Mon choix met à jour la commande et le prix.",Medium,MoSCoW-Could Release-3,5,104
+15,Story,US-015 - Confirmer automatiquement et notifier,"En tant que distributeur (client), je veux recevoir immédiatement une confirmation de ma commande par e-mail ou SMS afin de avoir la certitude que ma commande est prise en compte.
+
+Critères d'acceptation :
+* Quand la commande est validée, alors une confirmation contenant n°, lignes, montant et date de livraison est envoyée en moins de 1 min.
+* Les canaux de notification sont paramétrables par client.
+* Un échec d'envoi est journalisé et réessayé 3 fois.",Highest,MoSCoW-Must MVP,3,104
+16,Story,US-016 - Traiter les exceptions dans une file dédiée,"En tant que gestionnaire ADV, je veux disposer d'une file des commandes en exception (rupture, crédit, prix) triée par urgence afin de me concentrer uniquement sur les cas nécessitant mon arbitrage.
+
+Critères d'acceptation :
+* La file affiche motif, client, montant, ancienneté et date de livraison demandée.
+* Je peux valider, refuser ou modifier la commande avec commentaire ; le client est notifié.
+* Une exception non traitée après 2 h ouvrées déclenche une alerte au responsable ADV.",High,MoSCoW-Should Release-2,5,104
+17,Story,US-017 - Planifier le créneau de livraison,"En tant que distributeur (client), je veux choisir parmi les créneaux de livraison disponibles pour ma tournée afin de recevoir ma livraison quand je peux la réceptionner.
+
+Critères d'acceptation :
+* Les créneaux proposés tiennent compte de la tournée du secteur et de la capacité du jour.
+* Un créneau est réservé à la validation de la commande.
+* Le délai minimum de commande (cut-off) est paramétrable par zone.",High,MoSCoW-Should Release-2,5,105
+18,Story,US-018 - Préparer via liste de picking sur tablette,"En tant que préparateur d'entrepôt, je veux recevoir la liste de picking sur tablette, ordonnée par emplacement, et la valider ligne à ligne afin de préparer plus vite et sans papier.
+
+Critères d'acceptation :
+* Quand une commande est confirmée, alors elle apparaît dans la file de préparation du jour.
+* Je scanne le code produit pour valider une ligne ; une quantité différente exige un motif.
+* À la clôture, le statut passe à « Prête à expédier » et le client est notifié.",Highest,MoSCoW-Must MVP,5,105
+19,Story,US-019 - Suivre le statut de ma commande,"En tant que distributeur (client), je veux consulter à tout moment le statut de ma commande (confirmée, en préparation, en livraison, livrée) afin de ne plus appeler pour savoir où elle en est.
+
+Critères d'acceptation :
+* Chaque changement de statut est horodaté et visible dans le détail de la commande.
+* Le statut est mis à jour en moins de 1 min après l'action de l'entrepôt ou du livreur.
+* Je peux filtrer mes commandes par statut et période.",Highest,MoSCoW-Must MVP,3,105
+20,Story,US-020 - Collecter une preuve de livraison électronique,"En tant que livreur, je veux faire signer le client sur mon terminal, prendre une photo et saisir les écarts sur place afin de supprimer le BL papier et sécuriser la livraison.
+
+Critères d'acceptation :
+* Quand je finalise la livraison, alors signature, nom du signataire, horodatage et position sont enregistrés.
+* Je peux déclarer un écart (quantité, casse, refus) par ligne avec photo.
+* Le BL numérique est accessible au client et à l'ADV immédiatement et fonctionne hors ligne.",Highest,MoSCoW-Must MVP,5,105
+21,Story,US-021 - Suivre la position du livreur et l'heure d'arrivée,"En tant que distributeur (client), je veux voir la position du livreur et l'heure d'arrivée estimée afin de préparer la réception de ma livraison.
+
+Critères d'acceptation :
+* L'ETA est recalculée toutes les 5 min.
+* Le suivi n'est visible que pendant la tournée du client.
+* (Hors périmètre de la première version, à réévaluer après la phase 2.)",Low,MoSCoW-Wont Hors-perimetre,8,105
+22,Story,US-022 - Générer automatiquement la facture,"En tant que responsable facturation, je veux que la facture soit générée et envoyée automatiquement dès la livraison confirmée afin de réduire les délais de facturation et les erreurs de saisie.
+
+Critères d'acceptation :
+* Quand l'e-POD est finalisée, alors la facture est générée avec les quantités réellement livrées et les prix de la commande.
+* La facture est envoyée au client en PDF (et structurée selon exigence réglementaire) et archivée.
+* Les commandes avec écart restent en attente jusqu'à traitement de l'écart.",Highest,MoSCoW-Must MVP,5,106
+23,Story,US-023 - Déclarer et suivre un litige,"En tant que distributeur (client), je veux déclarer un écart ou un produit endommagé depuis le portail, avec photo, et suivre son traitement afin de obtenir rapidement un avoir ou un remplacement.
+
+Critères d'acceptation :
+* Je peux ouvrir un litige sur une commande livrée dans un délai de 48 h avec motif et pièce jointe.
+* L'ADV voit le litige dans sa file et peut décider avoir, remplacement ou rejet ; je suis notifié.
+* Un avoir validé est généré automatiquement et rattaché à la facture.",High,MoSCoW-Should Release-2,5,106
+24,Story,US-024 - Suivre les indicateurs sur un tableau de bord,"En tant que responsable de projet / direction, je veux consulter un tableau de bord (taux d'erreur, délai de traitement, % commandes digitales, commandes en exception) afin de piloter les bénéfices de la digitalisation.
+
+Critères d'acceptation :
+* Le tableau de bord affiche les KPI définis dans la note de cadrage avec leur valeur de référence (baseline) et leur cible.
+* Les données sont actualisées au moins une fois par jour.
+* Les indicateurs sont filtrables par période, zone et commercial et exportables en CSV.",Medium,MoSCoW-Could Release-3,5,107
+25,Story,US-025 - Intégrer le portail à l'ERP,"En tant que responsable SI, je veux que le portail échange avec l'ERP (clients, produits, prix, stocks, commandes, factures) afin de garantir une donnée unique et supprimer les ressaisies.
+
+Critères d'acceptation :
+* Les commandes validées sont transmises à l'ERP en moins de 1 min et un accusé de réception est tracé.
+* Les référentiels (produits, prix, stocks) sont synchronisés selon la fréquence définie (stocks ≤ 15 min).
+* Toute erreur d'échange est journalisée, alerte l'équipe SI et peut être rejouée sans doublon (idempotence).",Highest,MoSCoW-Must MVP,13,107

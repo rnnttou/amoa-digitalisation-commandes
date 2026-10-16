@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2170" height="1050" viewBox="0 0 2170 1050" font-family="Arial, Helvetica, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
+<rect width="2170" height="1050" fill="#fff"/>
+<text x="10" y="26" font-size="16" font-weight="bold">AtlasBoissons - Processus TO-BE (cible avec ERP)</text>
+<g transform="translate(10,40)">
+<rect x="0" y="0" width="2150" height="1000" fill="none" stroke="#222" stroke-width="1.5"/>
+<rect x="30" y="0" width="2120" height="200" fill="#f7f9fc" stroke="#222"/>
+<rect x="0" y="0" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,100.0) rotate(-90)" text-anchor="middle" font-weight="bold">Client</text>
+<rect x="30" y="200" width="2120" height="200" fill="#ffffff" stroke="#222"/>
+<rect x="0" y="200" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,300.0) rotate(-90)" text-anchor="middle" font-weight="bold">Commercial</text>
+<rect x="30" y="400" width="2120" height="200" fill="#f7f9fc" stroke="#222"/>
+<rect x="0" y="400" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,500.0) rotate(-90)" text-anchor="middle" font-weight="bold">ERP</text>
+<rect x="30" y="600" width="2120" height="200" fill="#ffffff" stroke="#222"/>
+<rect x="0" y="600" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,700.0) rotate(-90)" text-anchor="middle" font-weight="bold">Magasinier</text>
+<rect x="30" y="800" width="2120" height="200" fill="#f7f9fc" stroke="#222"/>
+<rect x="0" y="800" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,900.0) rotate(-90)" text-anchor="middle" font-weight="bold">Comptable</text>
+<polyline points="178,100 260,100" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="400,100 500,100 500,260" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="570,300 670,300 670,460" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="740,500 815,500" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="865,500 1110,500" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="871" y="494" font-size="11" font-style="italic">Oui</text>
+<polyline points="840,525 840,555 940,555" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="846" y="541" font-size="11" font-style="italic">Non</text>
+<polyline points="1010,515 1010,340" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1035,340 1035,388 500,388 500,340" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1041" y="356" font-size="11" font-style="italic">Commande ajustée</text>
+<polyline points="1250,500 1350,500 1350,660" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1420,700 1520,700 1520,540" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1590,500 1620,500" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1760,500 1860,500 1860,860" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1930,900 2012,900" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<circle cx="160" cy="100" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="160" y="144.0" text-anchor="middle" font-size="11">Commande reçue</text>
+<rect x="260" y="60" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="330" y="104.0" text-anchor="middle">Passer la commande</text>
+<rect x="430" y="260" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="500" y="290.0" text-anchor="middle">Saisir la commande</text><text x="500" y="304.0" text-anchor="middle">une seule fois dans</text><text x="500" y="318.0" text-anchor="middle">l'ERP</text>
+<rect x="600" y="460" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="670" y="497.0" text-anchor="middle">Vérifier le stock en</text><text x="670" y="511.0" text-anchor="middle">temps réel</text>
+<polygon points="840,475 865,500 840,525 815,500" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M832 492L848 508M848 492L832 508" stroke="#222" stroke-width="2.5"/>
+<text x="840" y="462.0" text-anchor="middle" font-size="11">Stock suffisant ?</text>
+<rect x="940" y="515" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1010" y="552.0" text-anchor="middle">Alerter le</text><text x="1010" y="566.0" text-anchor="middle">commercial</text>
+<rect x="940" y="260" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1010" y="290.0" text-anchor="middle">Contacter le client</text><text x="1010" y="304.0" text-anchor="middle">et ajuster la</text><text x="1010" y="318.0" text-anchor="middle">commande</text>
+<rect x="1110" y="460" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1180" y="497.0" text-anchor="middle">Créer le bon de</text><text x="1180" y="511.0" text-anchor="middle">livraison</text>
+<rect x="1280" y="660" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1350" y="690.0" text-anchor="middle">Préparer et valider</text><text x="1350" y="704.0" text-anchor="middle">la livraison dans</text><text x="1350" y="718.0" text-anchor="middle">l'ERP</text>
+<rect x="1450" y="460" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1520" y="497.0" text-anchor="middle">Mettre à jour le</text><text x="1520" y="511.0" text-anchor="middle">stock</text>
+<rect x="1620" y="460" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1690" y="504.0" text-anchor="middle">Générer la facture</text>
+<rect x="1790" y="860" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1860" y="897.0" text-anchor="middle">Contrôler et envoyer</text><text x="1860" y="911.0" text-anchor="middle">la facture</text>
+<circle cx="2030" cy="900" r="18" fill="#fff" stroke="#222" stroke-width="4"/>
+<text x="2030" y="944.0" text-anchor="middle" font-size="11">Facture envoyée</text>
+</g>
+</svg>

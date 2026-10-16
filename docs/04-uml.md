@@ -1,188 +1,80 @@
-# Modélisation UML
-
-Diagrammes en Mermaid (rendus nativement par GitHub).
+# Modélisation UML (Mermaid)
 
 ## 1. Cas d'utilisation
 
 ```mermaid
 flowchart LR
-  D((Distributeur))
   C((Commercial))
-  A((ADV))
-  P((Préparateur))
-  L((Livreur))
-  F((Facturation))
-  SI((ERP))
-
-  subgraph Plateforme de commande
-    U1[Consulter catalogue et prix]
-    U2[Créer / recommander une commande]
-    U3[Suivre le statut]
-    U4[Déclarer un litige]
-    U5[Saisir une commande terrain]
-    U6[Traiter les exceptions]
-    U7[Gérer comptes et droits]
-    U8[Préparer la commande]
-    U9[Livrer et collecter l'e-POD]
-    U10[Facturer et émettre un avoir]
-    U11[Synchroniser les référentiels]
+  M((Magasinier))
+  K((Comptable))
+  R((Responsable))
+  subgraph ERP AtlasBoissons
+    U1[Saisir une commande]
+    U2[Consulter le stock]
+    U3[Traiter une alerte de rupture]
+    U4[Suivre l'état d'une commande]
+    U5[Générer le bon de livraison]
+    U6[Valider la livraison]
+    U7[Contrôler et envoyer la facture]
+    U8[Valider une commande importante]
+    U9[Consulter le tableau de bord]
   end
-
-  D --- U1 & U2 & U3 & U4
-  C --- U5
-  A --- U6 & U7
-  P --- U8
-  L --- U9
-  F --- U10
-  SI --- U11
+  C --- U1 & U2 & U3 & U4
+  M --- U2 & U5 & U6
+  K --- U7
+  R --- U8 & U9
 ```
 
-## 2. Séquence — commande avec contrôle automatique
+## 2. Séquence : saisie d'une commande jusqu'à la facture
 
 ```mermaid
 sequenceDiagram
-  actor D as Distributeur
-  participant P as Portail
-  participant R as Moteur de règles
+  actor C as Commercial
   participant E as ERP
-  participant N as Notifications
-  actor A as ADV
-
-  D->>P: Valide le panier
-  P->>R: Contrôler(commande)
-  R->>E: Stock disponible ? Encours ?
-  E-->>R: Stock, plafond, impayés
-  alt Contrôles OK
-    R-->>P: Validée
-    P->>E: Transmettre la commande
-    P->>N: Confirmation client
-    N-->>D: E-mail / SMS
-  else Exception
-    R-->>P: En exception (motif)
-    P->>A: Alerte file d'exceptions
-    A->>P: Décision (valider / modifier / refuser)
-    P->>N: Notification client
-    N-->>D: Proposition ou confirmation
+  actor M as Magasinier
+  actor K as Comptable
+  C->>E: Saisir la commande
+  E->>E: Vérifier le stock
+  alt Stock insuffisant
+    E-->>C: Alerte rupture
+    C->>E: Ajuster la commande
   end
+  E-->>M: Bon de livraison
+  M->>E: Valider la livraison
+  E->>E: Mettre à jour le stock
+  E-->>K: Facture générée
+  K->>E: Contrôler et envoyer
 ```
 
-## 3. Modèle de données conceptuel
+## 3. Modèle de données
 
 ```mermaid
 classDiagram
-  class Client {
-    +id
-    +raisonSociale
-    +plafondCredit
-    +zone
-  }
-  class Utilisateur {
-    +id
-    +email
-    +role
-  }
-  class Produit {
-    +reference
-    +libelle
-    +famille
-    +marque
-  }
-  class Conditionnement {
-    +type
-    +quantite
-    +consigne
-  }
-  class Tarif {
-    +prixNet
-    +debut
-    +fin
-  }
-  class Commande {
-    +numero
-    +statut
-    +dateLivraisonSouhaitee
-    +montantTotal
-    +canal
-  }
-  class LigneCommande {
-    +quantite
-    +prixUnitaire
-  }
-  class Livraison {
-    +creneau
-    +statut
-  }
-  class PreuveLivraison {
-    +signature
-    +horodatage
-    +photo
-  }
-  class Facture {
-    +numero
-    +montant
-    +dateEmission
-  }
-  class Litige {
-    +motif
-    +statut
-    +decision
-  }
-  Client "1" --> "*" Utilisateur
+  class Client { +id +nom +adresse +contact }
+  class Article { +reference +libelle +prixVente +tva +stock }
+  class Commande { +numero +date +statut +montant }
+  class LigneCommande { +quantite +prixUnitaire }
+  class BonLivraison { +numero +date +statut }
+  class Facture { +numero +date +montant +statut }
   Client "1" --> "*" Commande
-  Client "1" --> "*" Tarif
-  Produit "1" --> "*" Conditionnement
-  Produit "1" --> "*" Tarif
   Commande "1" *-- "*" LigneCommande
-  LigneCommande "*" --> "1" Conditionnement
-  Commande "1" --> "0..1" Livraison
-  Livraison "1" --> "0..1" PreuveLivraison
-  Commande "1" --> "0..1" Facture
-  Commande "1" --> "*" Litige
+  LigneCommande "*" --> "1" Article
+  Commande "1" --> "0..1" BonLivraison
+  BonLivraison "1" --> "0..1" Facture
 ```
 
 ## 4. Cycle de vie d'une commande
 
 ```mermaid
 stateDiagram-v2
-  [*] --> Brouillon
-  Brouillon --> EnControle: Validation client
-  EnControle --> Confirmee: Contrôles OK
-  EnControle --> EnException: Rupture / crédit / prix
-  EnException --> Confirmee: Accord ADV ou client
-  EnException --> Annulee: Refus
-  Confirmee --> EnPreparation: Picking démarré
-  Confirmee --> Annulee: Annulation client
-  EnPreparation --> PreteExpedier: Picking clôturé
-  PreteExpedier --> EnLivraison: Départ tournée
-  EnLivraison --> Livree: e-POD sans écart
-  EnLivraison --> LivreeAvecEcart: e-POD avec écart
-  LivreeAvecEcart --> Livree: Écart traité
-  Livree --> Facturee: Facture émise
+  [*] --> Enregistree
+  Enregistree --> AValider: Montant au-dessus du seuil
+  AValider --> Enregistree: Approuvée
+  AValider --> Annulee: Refusée
+  Enregistree --> EnPreparation: Bon de livraison créé
+  Enregistree --> Annulee: Annulation
+  EnPreparation --> Livree: Livraison validée
+  Livree --> Facturee: Facture envoyée
   Facturee --> [*]
   Annulee --> [*]
-```
-
-## 5. Architecture applicative cible (vue de contexte)
-
-```mermaid
-flowchart TB
-  subgraph Utilisateurs
-    D[Distributeur : portail]
-    C[Commercial : appli mobile]
-    O[Entrepôt : tablette]
-    L[Livreur : terminal]
-    A[ADV : back-office]
-  end
-  API[API de commande et moteur de règles]
-  DB[(Base de données)]
-  NOTIF[Service de notifications]
-  INT[Connecteur ERP]
-  ERP[(ERP existant)]
-  BI[Tableau de bord KPI]
-
-  D & C & O & L & A --> API
-  API --> DB
-  API --> NOTIF
-  API --> INT --> ERP
-  DB --> BI
 ```

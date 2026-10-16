@@ -1,199 +1,228 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_AsIs" targetNamespace="http://amoa.example/digitalisation-commandes">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_AsIs" targetNamespace="http://atlasboissons.example/bpmn">
   <bpmn:collaboration id="Collab_AsIs">
-    <bpmn:participant id="Part_AsIs" name="AS-IS - Prise de commande distributeur (situation actuelle)" processRef="Process_AsIs" />
+    <bpmn:participant id="Part_AsIs" name="AtlasBoissons - Processus AS-IS (situation actuelle)" processRef="Process_AsIs" />
   </bpmn:collaboration>
   <bpmn:process id="Process_AsIs" isExecutable="false">
     <bpmn:laneSet id="LaneSet_1">
-      <bpmn:lane id="Lane_0" name="Distributeur (client)">
+      <bpmn:lane id="Lane_0" name="Client">
         <bpmn:flowNodeRef>s</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t1</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_1" name="Commercial terrain">
+      <bpmn:lane id="Lane_1" name="Commercial">
         <bpmn:flowNodeRef>t2</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>t4</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_2" name="ADV (administration des ventes)">
         <bpmn:flowNodeRef>t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t6</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Magasinier">
+        <bpmn:flowNodeRef>t4</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>g1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t5</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>t7</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_3" name="Entrepôt / préparation">
-        <bpmn:flowNodeRef>t5</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_4" name="Livreur">
-        <bpmn:flowNodeRef>t6</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>g2</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_5" name="Facturation / compta">
+      <bpmn:lane id="Lane_3" name="Comptable">
         <bpmn:flowNodeRef>t8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t10</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>e</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="s" name="Besoin de réapprovisionnement" />
-    <bpmn:task id="t1" name="Passer commande (tél., WhatsApp, e-mail)">
-      <bpmn:documentation>IRRITANT : canaux multiples non structurés, pas de catalogue ni de prix visibles, commande hors horaires perdue.</bpmn:documentation>
-    </bpmn:task>
-    <bpmn:manualTask id="t2" name="Noter la commande (carnet / Excel)">
-      <bpmn:documentation>IRRITANT : 1re saisie manuelle, risque d'erreur de référence/quantité, pas de trace partagée.</bpmn:documentation>
+    <bpmn:startEvent id="s" name="Commande reçue" />
+    <bpmn:task id="t1" name="Passer la commande par téléphone ou WhatsApp" />
+    <bpmn:manualTask id="t2" name="Noter la commande dans Excel">
+      <bpmn:documentation>IRRITANT : saisie manuelle dans Excel, risque d'erreur de quantité, aucune visibilité partagée.</bpmn:documentation>
     </bpmn:manualTask>
-    <bpmn:manualTask id="t3" name="Ressaisir la commande dans l'ERP">
-      <bpmn:documentation>IRRITANT : RESSAISIE (2e saisie), délai de 2 à 24 h, principale source d'erreurs de commande.</bpmn:documentation>
+    <bpmn:manualTask id="t3" name="Envoyer le fichier au magasin" />
+    <bpmn:manualTask id="t4" name="Vérifier le stock à la main">
+      <bpmn:documentation>IRRITANT : vérification manuelle, lente ; les ruptures sont découvertes trop tard.</bpmn:documentation>
     </bpmn:manualTask>
-    <bpmn:exclusiveGateway id="g1" name="Stock et encours OK ?">
-      <bpmn:documentation>IRRITANT : contrôle réalisé APRÈS la prise de commande, découverte tardive des ruptures et blocages crédit.</bpmn:documentation>
-    </bpmn:exclusiveGateway>
-    <bpmn:manualTask id="t4" name="Rappeler le client (rupture / blocage)">
-      <bpmn:documentation>IRRITANT : allers-retours téléphoniques, délai d'arbitrage, perte de vente.</bpmn:documentation>
+    <bpmn:exclusiveGateway id="g1" name="Stock suffisant ?" />
+    <bpmn:manualTask id="t5" name="Prévenir le commercial" />
+    <bpmn:manualTask id="t6" name="Rappeler le client">
+      <bpmn:documentation>IRRITANT : rappel du client, temps perdu et livraison retardée.</bpmn:documentation>
     </bpmn:manualTask>
-    <bpmn:manualTask id="t5" name="Préparer la commande (bon papier)">
-      <bpmn:documentation>IRRITANT : bon imprimé (ressaisie des modifications), picking sans guidage.</bpmn:documentation>
+    <bpmn:manualTask id="t7" name="Préparer et livrer la commande" />
+    <bpmn:manualTask id="t8" name="Ressaisir la commande">
+      <bpmn:documentation>IRRITANT : RESSAISIE de la commande par la comptabilité, source d'erreurs.</bpmn:documentation>
     </bpmn:manualTask>
-    <bpmn:manualTask id="t6" name="Livrer et faire signer le BL papier">
-      <bpmn:documentation>IRRITANT : BL papier perdu/illisible, pas de preuve de livraison horodatée.</bpmn:documentation>
+    <bpmn:manualTask id="t9" name="Établir la facture dans Word ou Excel">
+      <bpmn:documentation>IRRITANT : facture faite à la main, donc en retard.</bpmn:documentation>
     </bpmn:manualTask>
-    <bpmn:exclusiveGateway id="g2" name="Écart / litige ?" />
-    <bpmn:manualTask id="t7" name="Traiter le litige (avoir, retour)">
-      <bpmn:documentation>IRRITANT : litiges détectés tardivement, traitement par e-mail/téléphone, délai d'avoir élevé.</bpmn:documentation>
-    </bpmn:manualTask>
-    <bpmn:manualTask id="t8" name="Saisir la facture manuellement">
-      <bpmn:documentation>IRRITANT : 3e saisie à partir du BL papier, retard de facturation, DSO allongé.</bpmn:documentation>
-    </bpmn:manualTask>
-    <bpmn:endEvent id="e" name="Commande facturée" />
+    <bpmn:manualTask id="t10" name="Envoyer la facture" />
+    <bpmn:endEvent id="e" name="Facture envoyée" />
     <bpmn:sequenceFlow id="Flow_s_t1" sourceRef="s" targetRef="t1" />
     <bpmn:sequenceFlow id="Flow_t1_t2" sourceRef="t1" targetRef="t2" />
     <bpmn:sequenceFlow id="Flow_t2_t3" sourceRef="t2" targetRef="t3" />
-    <bpmn:sequenceFlow id="Flow_t3_g1" sourceRef="t3" targetRef="g1" />
-    <bpmn:sequenceFlow id="Flow_g1_t4" name="Non" sourceRef="g1" targetRef="t4" />
-    <bpmn:sequenceFlow id="Flow_g1_t5" name="Oui" sourceRef="g1" targetRef="t5" />
-    <bpmn:sequenceFlow id="Flow_t4_t2" name="Commande modifiée" sourceRef="t4" targetRef="t2" />
+    <bpmn:sequenceFlow id="Flow_t3_t4" sourceRef="t3" targetRef="t4" />
+    <bpmn:sequenceFlow id="Flow_t4_g1" sourceRef="t4" targetRef="g1" />
+    <bpmn:sequenceFlow id="Flow_g1_t7" name="Oui" sourceRef="g1" targetRef="t7" />
+    <bpmn:sequenceFlow id="Flow_g1_t5" name="Non" sourceRef="g1" targetRef="t5" />
     <bpmn:sequenceFlow id="Flow_t5_t6" sourceRef="t5" targetRef="t6" />
-    <bpmn:sequenceFlow id="Flow_t6_g2" sourceRef="t6" targetRef="g2" />
-    <bpmn:sequenceFlow id="Flow_g2_t7" name="Oui" sourceRef="g2" targetRef="t7" />
-    <bpmn:sequenceFlow id="Flow_g2_t8" name="Non" sourceRef="g2" targetRef="t8" />
+    <bpmn:sequenceFlow id="Flow_t6_t2" name="Commande ajustée" sourceRef="t6" targetRef="t2" />
     <bpmn:sequenceFlow id="Flow_t7_t8" sourceRef="t7" targetRef="t8" />
-    <bpmn:sequenceFlow id="Flow_t8_e" sourceRef="t8" targetRef="e" />
+    <bpmn:sequenceFlow id="Flow_t8_t9" sourceRef="t8" targetRef="t9" />
+    <bpmn:sequenceFlow id="Flow_t9_t10" sourceRef="t9" targetRef="t10" />
+    <bpmn:sequenceFlow id="Flow_t10_e" sourceRef="t10" targetRef="e" />
+    <bpmn:textAnnotation id="Ann_t2"><bpmn:text>Irritant : saisie manuelle dans Excel</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_t2" sourceRef="t2" targetRef="Ann_t2" />
+    <bpmn:textAnnotation id="Ann_t4"><bpmn:text>Irritant : vérification manuelle du stock, ruptures découvertes trop tard</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_t4" sourceRef="t4" targetRef="Ann_t4" />
+    <bpmn:textAnnotation id="Ann_t6"><bpmn:text>Irritant : rappel du client, temps perdu</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_t6" sourceRef="t6" targetRef="Ann_t6" />
+    <bpmn:textAnnotation id="Ann_t8"><bpmn:text>Irritant : ressaisie de la commande</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_t8" sourceRef="t8" targetRef="Ann_t8" />
+    <bpmn:textAnnotation id="Ann_t9"><bpmn:text>Irritant : facture tardive, faite à la main</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_t9" sourceRef="t9" targetRef="Ann_t9" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_1">
     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collab_AsIs">
       <bpmndi:BPMNShape id="Part_AsIs_di" bpmnElement="Part_AsIs" isHorizontal="true">
-        <dc:Bounds x="0" y="0" width="1980" height="840" />
+        <dc:Bounds x="0" y="0" width="2150" height="800" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true">
-        <dc:Bounds x="30" y="0" width="1950" height="140" />
+        <dc:Bounds x="30" y="0" width="2120" height="200" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
-        <dc:Bounds x="30" y="140" width="1950" height="140" />
+        <dc:Bounds x="30" y="200" width="2120" height="200" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
-        <dc:Bounds x="30" y="280" width="1950" height="140" />
+        <dc:Bounds x="30" y="400" width="2120" height="200" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
-        <dc:Bounds x="30" y="420" width="1950" height="140" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
-        <dc:Bounds x="30" y="560" width="1950" height="140" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_5_di" bpmnElement="Lane_5" isHorizontal="true">
-        <dc:Bounds x="30" y="700" width="1950" height="140" />
+        <dc:Bounds x="30" y="600" width="2120" height="200" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="s_di" bpmnElement="s">
-        <dc:Bounds x="142" y="52" width="36" height="36" />
+        <dc:Bounds x="142" y="82" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t1_di" bpmnElement="t1">
-        <dc:Bounds x="260" y="30" width="140" height="80" />
+        <dc:Bounds x="260" y="60" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t2_di" bpmnElement="t2">
-        <dc:Bounds x="430" y="170" width="140" height="80" />
+        <dc:Bounds x="430" y="260" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t3_di" bpmnElement="t3">
-        <dc:Bounds x="600" y="310" width="140" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true">
-        <dc:Bounds x="815" y="325" width="50" height="50" />
+        <dc:Bounds x="600" y="260" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t4_di" bpmnElement="t4">
-        <dc:Bounds x="940" y="170" width="140" height="80" />
+        <dc:Bounds x="770" y="460" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true">
+        <dc:Bounds x="985" y="475" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t5_di" bpmnElement="t5">
-        <dc:Bounds x="940" y="450" width="140" height="80" />
+        <dc:Bounds x="1110" y="515" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t6_di" bpmnElement="t6">
-        <dc:Bounds x="1110" y="590" width="140" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="g2_di" bpmnElement="g2" isMarkerVisible="true">
-        <dc:Bounds x="1325" y="605" width="50" height="50" />
+        <dc:Bounds x="1620" y="260" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t7_di" bpmnElement="t7">
-        <dc:Bounds x="1450" y="310" width="140" height="80" />
+        <dc:Bounds x="1280" y="460" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="t8_di" bpmnElement="t8">
-        <dc:Bounds x="1620" y="730" width="140" height="80" />
+        <dc:Bounds x="1450" y="660" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t9_di" bpmnElement="t9">
+        <dc:Bounds x="1620" y="660" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t10_di" bpmnElement="t10">
+        <dc:Bounds x="1790" y="660" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="e_di" bpmnElement="e">
-        <dc:Bounds x="1842" y="752" width="36" height="36" />
+        <dc:Bounds x="2012" y="682" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_t2_di" bpmnElement="Ann_t2">
+        <dc:Bounds x="506" y="206" width="150" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_t4_di" bpmnElement="Ann_t4">
+        <dc:Bounds x="846" y="548" width="150" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_t6_di" bpmnElement="Ann_t6">
+        <dc:Bounds x="1696" y="206" width="150" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_t8_di" bpmnElement="Ann_t8">
+        <dc:Bounds x="1526" y="606" width="150" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_t9_di" bpmnElement="Ann_t9">
+        <dc:Bounds x="1696" y="606" width="150" height="46" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_s_t1_di" bpmnElement="Flow_s_t1">
-        <di:waypoint x="178" y="70" />
-        <di:waypoint x="260" y="70" />
+        <di:waypoint x="178" y="100" />
+        <di:waypoint x="260" y="100" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_t1_t2_di" bpmnElement="Flow_t1_t2">
-        <di:waypoint x="400" y="70" />
-        <di:waypoint x="500" y="70" />
-        <di:waypoint x="500" y="170" />
+        <di:waypoint x="400" y="100" />
+        <di:waypoint x="500" y="100" />
+        <di:waypoint x="500" y="260" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_t2_t3_di" bpmnElement="Flow_t2_t3">
-        <di:waypoint x="570" y="210" />
-        <di:waypoint x="670" y="210" />
-        <di:waypoint x="670" y="310" />
+        <di:waypoint x="570" y="300" />
+        <di:waypoint x="600" y="300" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_t3_g1_di" bpmnElement="Flow_t3_g1">
-        <di:waypoint x="740" y="350" />
-        <di:waypoint x="815" y="350" />
+      <bpmndi:BPMNEdge id="Flow_t3_t4_di" bpmnElement="Flow_t3_t4">
+        <di:waypoint x="740" y="300" />
+        <di:waypoint x="840" y="300" />
+        <di:waypoint x="840" y="460" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_g1_t4_di" bpmnElement="Flow_g1_t4">
-        <di:waypoint x="865" y="350" />
-        <di:waypoint x="1010" y="350" />
-        <di:waypoint x="1010" y="250" />
+      <bpmndi:BPMNEdge id="Flow_t4_g1_di" bpmnElement="Flow_t4_g1">
+        <di:waypoint x="910" y="500" />
+        <di:waypoint x="985" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_g1_t7_di" bpmnElement="Flow_g1_t7">
+        <di:waypoint x="1035" y="500" />
+        <di:waypoint x="1280" y="500" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_g1_t5_di" bpmnElement="Flow_g1_t5">
-        <di:waypoint x="865" y="350" />
-        <di:waypoint x="1010" y="350" />
-        <di:waypoint x="1010" y="450" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_t4_t2_di" bpmnElement="Flow_t4_t2">
-        <di:waypoint x="1010" y="250" />
-        <di:waypoint x="1010" y="268" />
-        <di:waypoint x="500" y="268" />
-        <di:waypoint x="500" y="250" />
+        <di:waypoint x="1010" y="525" />
+        <di:waypoint x="1010" y="555" />
+        <di:waypoint x="1110" y="555" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_t5_t6_di" bpmnElement="Flow_t5_t6">
-        <di:waypoint x="1080" y="490" />
-        <di:waypoint x="1180" y="490" />
-        <di:waypoint x="1180" y="590" />
+        <di:waypoint x="1250" y="555" />
+        <di:waypoint x="1690" y="555" />
+        <di:waypoint x="1690" y="340" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_t6_g2_di" bpmnElement="Flow_t6_g2">
-        <di:waypoint x="1250" y="630" />
-        <di:waypoint x="1325" y="630" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_g2_t7_di" bpmnElement="Flow_g2_t7">
-        <di:waypoint x="1375" y="630" />
-        <di:waypoint x="1520" y="630" />
-        <di:waypoint x="1520" y="390" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_g2_t8_di" bpmnElement="Flow_g2_t8">
-        <di:waypoint x="1375" y="630" />
-        <di:waypoint x="1690" y="630" />
-        <di:waypoint x="1690" y="730" />
+      <bpmndi:BPMNEdge id="Flow_t6_t2_di" bpmnElement="Flow_t6_t2">
+        <di:waypoint x="1715" y="340" />
+        <di:waypoint x="1715" y="388" />
+        <di:waypoint x="500" y="388" />
+        <di:waypoint x="500" y="340" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_t7_t8_di" bpmnElement="Flow_t7_t8">
-        <di:waypoint x="1590" y="350" />
-        <di:waypoint x="1690" y="350" />
-        <di:waypoint x="1690" y="730" />
+        <di:waypoint x="1420" y="500" />
+        <di:waypoint x="1520" y="500" />
+        <di:waypoint x="1520" y="660" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_t8_e_di" bpmnElement="Flow_t8_e">
-        <di:waypoint x="1760" y="770" />
-        <di:waypoint x="1842" y="770" />
+      <bpmndi:BPMNEdge id="Flow_t8_t9_di" bpmnElement="Flow_t8_t9">
+        <di:waypoint x="1590" y="700" />
+        <di:waypoint x="1620" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_t9_t10_di" bpmnElement="Flow_t9_t10">
+        <di:waypoint x="1760" y="700" />
+        <di:waypoint x="1790" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_t10_e_di" bpmnElement="Flow_t10_e">
+        <di:waypoint x="1930" y="700" />
+        <di:waypoint x="2012" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_t2_di" bpmnElement="Assoc_Ann_t2">
+        <di:waypoint x="530" y="252" />
+        <di:waypoint x="530" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_t4_di" bpmnElement="Assoc_Ann_t4">
+        <di:waypoint x="870" y="540" />
+        <di:waypoint x="870" y="548" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_t6_di" bpmnElement="Assoc_Ann_t6">
+        <di:waypoint x="1720" y="252" />
+        <di:waypoint x="1720" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_t8_di" bpmnElement="Assoc_Ann_t8">
+        <di:waypoint x="1550" y="652" />
+        <di:waypoint x="1550" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_t9_di" bpmnElement="Assoc_Ann_t9">
+        <di:waypoint x="1720" y="652" />
+        <di:waypoint x="1720" y="660" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

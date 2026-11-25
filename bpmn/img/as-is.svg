@@ -1,78 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2170" height="850" viewBox="0 0 2170 850" font-family="Arial, Helvetica, sans-serif" font-size="12">
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker></defs>
-<rect width="2170" height="850" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="790" viewBox="0 0 2300 790" font-family="Arial, Helvetica, sans-serif" font-size="12">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker><marker id="msg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff" stroke="#222"/></marker></defs>
+<rect width="2300" height="790" fill="#fff"/>
 <text x="10" y="26" font-size="16" font-weight="bold">AtlasBoissons - Processus AS-IS (situation actuelle)</text>
 <g transform="translate(10,40)">
-<rect x="0" y="0" width="2150" height="800" fill="none" stroke="#222" stroke-width="1.5"/>
-<rect x="30" y="0" width="2120" height="200" fill="#f7f9fc" stroke="#222"/>
-<rect x="0" y="0" width="30" height="200" fill="#e8edf5" stroke="#222"/>
-<text transform="translate(19,100.0) rotate(-90)" text-anchor="middle" font-weight="bold">Client</text>
-<rect x="30" y="200" width="2120" height="200" fill="#ffffff" stroke="#222"/>
-<rect x="0" y="200" width="30" height="200" fill="#e8edf5" stroke="#222"/>
-<text transform="translate(19,300.0) rotate(-90)" text-anchor="middle" font-weight="bold">Commercial</text>
-<rect x="30" y="400" width="2120" height="200" fill="#f7f9fc" stroke="#222"/>
-<rect x="0" y="400" width="30" height="200" fill="#e8edf5" stroke="#222"/>
-<text transform="translate(19,500.0) rotate(-90)" text-anchor="middle" font-weight="bold">Magasinier</text>
-<rect x="30" y="600" width="2120" height="200" fill="#ffffff" stroke="#222"/>
-<rect x="0" y="600" width="30" height="200" fill="#e8edf5" stroke="#222"/>
-<text transform="translate(19,700.0) rotate(-90)" text-anchor="middle" font-weight="bold">Comptable</text>
-<polyline points="178,100 260,100" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="400,100 500,100 500,260" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="570,300 600,300" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="740,300 840,300 840,460" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="910,500 985,500" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="1035,500 1280,500" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<text x="1041" y="494" font-size="11" font-style="italic">Oui</text>
-<polyline points="1010,525 1010,555 1110,555" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<text x="1016" y="541" font-size="11" font-style="italic">Non</text>
-<polyline points="1250,555 1690,555 1690,340" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="1715,340 1715,388 500,388 500,340" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<text x="1721" y="356" font-size="11" font-style="italic">Commande ajustée</text>
-<polyline points="1420,500 1520,500 1520,660" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="1590,700 1620,700" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="1760,700 1790,700" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<polyline points="1930,700 2012,700" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
-<circle cx="160" cy="100" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="160" y="144.0" text-anchor="middle" font-size="11">Commande reçue</text>
-<rect x="260" y="60" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="330" y="90.0" text-anchor="middle">Passer la commande</text><text x="330" y="104.0" text-anchor="middle">par téléphone ou</text><text x="330" y="118.0" text-anchor="middle">WhatsApp</text>
-<rect x="430" y="260" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="500" y="297.0" text-anchor="middle">Noter la commande</text><text x="500" y="311.0" text-anchor="middle">dans Excel</text>
-<rect x="600" y="260" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="670" y="297.0" text-anchor="middle">Envoyer le fichier</text><text x="670" y="311.0" text-anchor="middle">au magasin</text>
-<rect x="770" y="460" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="840" y="497.0" text-anchor="middle">Vérifier le stock à</text><text x="840" y="511.0" text-anchor="middle">la main</text>
-<polygon points="1010,475 1035,500 1010,525 985,500" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<path d="M1002 492L1018 508M1018 492L1002 508" stroke="#222" stroke-width="2.5"/>
-<text x="1010" y="462.0" text-anchor="middle" font-size="11">Stock suffisant ?</text>
-<rect x="1110" y="515" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="1180" y="552.0" text-anchor="middle">Prévenir le</text><text x="1180" y="566.0" text-anchor="middle">commercial</text>
-<rect x="1620" y="260" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="1690" y="304.0" text-anchor="middle">Rappeler le client</text>
-<rect x="1280" y="460" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="1350" y="497.0" text-anchor="middle">Préparer et livrer</text><text x="1350" y="511.0" text-anchor="middle">la commande</text>
-<rect x="1450" y="660" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="1520" y="697.0" text-anchor="middle">Ressaisir la</text><text x="1520" y="711.0" text-anchor="middle">commande</text>
-<rect x="1620" y="660" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="1690" y="697.0" text-anchor="middle">Établir la facture</text><text x="1690" y="711.0" text-anchor="middle">dans Word ou Excel</text>
-<rect x="1790" y="660" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
-<text x="1860" y="704.0" text-anchor="middle">Envoyer la facture</text>
-<circle cx="2030" cy="700" r="18" fill="#fff" stroke="#222" stroke-width="4"/>
-<text x="2030" y="744.0" text-anchor="middle" font-size="11">Facture envoyée</text>
-<polyline points="530,252 530,260" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
-<rect x="506" y="206" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
-<text x="511" y="227.0" text-anchor="start" font-size="10">Irritant : saisie manuelle</text><text x="511" y="239.0" text-anchor="start" font-size="10">dans Excel</text>
-<polyline points="870,540 870,548" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
-<rect x="846" y="548" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
-<text x="851" y="563.0" text-anchor="start" font-size="10">Irritant : vérification</text><text x="851" y="575.0" text-anchor="start" font-size="10">manuelle du stock, ruptures</text><text x="851" y="587.0" text-anchor="start" font-size="10">découvertes trop tard</text>
-<polyline points="1720,252 1720,260" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
-<rect x="1696" y="206" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
-<text x="1701" y="227.0" text-anchor="start" font-size="10">Irritant : rappel du</text><text x="1701" y="239.0" text-anchor="start" font-size="10">client, temps perdu</text>
-<polyline points="1550,652 1550,660" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
-<rect x="1526" y="606" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
-<text x="1531" y="627.0" text-anchor="start" font-size="10">Irritant : ressaisie de la</text><text x="1531" y="639.0" text-anchor="start" font-size="10">commande</text>
-<polyline points="1720,652 1720,660" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
-<rect x="1696" y="606" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
-<text x="1701" y="627.0" text-anchor="start" font-size="10">Irritant : facture tardive,</text><text x="1701" y="639.0" text-anchor="start" font-size="10">faite à la main</text>
+<rect x="0" y="0" width="2280" height="70" fill="#eef1f6" stroke="#222" stroke-width="1.5"/>
+<text x="1140" y="40" text-anchor="middle" font-size="14" font-weight="bold">Client (externe)</text>
+<rect x="0" y="140" width="2280" height="600" fill="none" stroke="#222" stroke-width="1.5"/>
+<rect x="30" y="140" width="2250" height="200" fill="#f7f9fc" stroke="#222"/>
+<rect x="0" y="140" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,240.0) rotate(-90)" text-anchor="middle" font-weight="bold">Commercial</text>
+<rect x="30" y="340" width="2250" height="200" fill="#ffffff" stroke="#222"/>
+<rect x="0" y="340" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,440.0) rotate(-90)" text-anchor="middle" font-weight="bold">Magasinier</text>
+<rect x="30" y="540" width="2250" height="200" fill="#f7f9fc" stroke="#222"/>
+<rect x="0" y="540" width="30" height="200" fill="#e8edf5" stroke="#222"/>
+<text transform="translate(19,640.0) rotate(-90)" text-anchor="middle" font-weight="bold">Comptable</text>
+<polyline points="120,70 120,222" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="7 4" marker-end="url(#msg)"/>
+<circle cx="120" cy="70" r="4" fill="#fff" stroke="#222"/>
+<text x="128" y="94" font-size="11">Commande (téléphone, WhatsApp)</text>
+<polyline points="950,200 950,70" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="7 4" marker-end="url(#msg)"/>
+<circle cx="950" cy="200" r="4" fill="#fff" stroke="#222"/>
+<text x="958" y="94" font-size="11">Proposition d'ajustement</text>
+<polyline points="1460,400 1460,70" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="7 4" marker-end="url(#msg)"/>
+<circle cx="1460" cy="400" r="4" fill="#fff" stroke="#222"/>
+<text x="1468" y="94" font-size="11">Livraison</text>
+<polyline points="1970,600 1970,70" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="7 4" marker-end="url(#msg)"/>
+<circle cx="1970" cy="600" r="4" fill="#fff" stroke="#222"/>
+<text x="1978" y="94" font-size="11">Facture</text>
+<polyline points="138,240 220,240" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="360,240 390,240" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="530,240 630,240 630,400" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="700,440 775,440" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="800,465 800,522 1480,522 1480,480" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="806" y="481" font-size="11" font-style="italic">Oui</text>
+<polyline points="825,440 900,440" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="831" y="434" font-size="11" font-style="italic">Non</text>
+<polyline points="970,400 970,280" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1040,240 1115,240" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1140,215 1140,158 290,158 290,200" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1146" y="207" font-size="11" font-style="italic">Oui</text>
+<polyline points="1165,240 1292,240" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1171" y="234" font-size="11" font-style="italic">Non</text>
+<polyline points="1550,440 1650,440 1650,600" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1720,640 1750,640" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="1890,640 1920,640" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<polyline points="2060,640 2142,640" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<circle cx="120" cy="240" r="18" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M111 234h18v12h-18zM111 234l9 7l9 -7" fill="none" stroke="#222"/>
+<text x="120" y="284.0" text-anchor="middle" font-size="11">Commande reçue</text>
+<rect x="220" y="200" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="290" y="237.0" text-anchor="middle">Noter la commande</text><text x="290" y="251.0" text-anchor="middle">dans Excel</text>
+<rect x="390" y="200" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="460" y="237.0" text-anchor="middle">Envoyer le fichier</text><text x="460" y="251.0" text-anchor="middle">au magasin</text>
+<rect x="560" y="400" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="630" y="437.0" text-anchor="middle">Vérifier le stock à</text><text x="630" y="451.0" text-anchor="middle">la main</text>
+<polygon points="800,415 825,440 800,465 775,440" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M792 432L808 448M808 432L792 448" stroke="#222" stroke-width="2.5"/>
+<text x="800" y="402.0" text-anchor="middle" font-size="11">Stock suffisant ?</text>
+<rect x="900" y="400" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="970" y="437.0" text-anchor="middle">Prévenir le</text><text x="970" y="451.0" text-anchor="middle">commercial</text>
+<rect x="900" y="200" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="970" y="244.0" text-anchor="middle">Rappeler le client</text>
+<polygon points="1140,215 1165,240 1140,265 1115,240" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M1132 232L1148 248M1148 232L1132 248" stroke="#222" stroke-width="2.5"/>
+<text x="1140" y="281.0" text-anchor="middle" font-size="11">Client accepte</text><text x="1140" y="295.0" text-anchor="middle" font-size="11">l'ajustement ?</text>
+<circle cx="1310" cy="240" r="18" fill="#fff" stroke="#222" stroke-width="4"/>
+<text x="1310" y="284.0" text-anchor="middle" font-size="11">Commande annulée</text>
+<rect x="1410" y="400" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1480" y="437.0" text-anchor="middle">Préparer et livrer</text><text x="1480" y="451.0" text-anchor="middle">la commande</text>
+<rect x="1580" y="600" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1650" y="637.0" text-anchor="middle">Ressaisir la</text><text x="1650" y="651.0" text-anchor="middle">commande</text>
+<rect x="1750" y="600" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1820" y="637.0" text-anchor="middle">Établir la facture</text><text x="1820" y="651.0" text-anchor="middle">dans Word ou Excel</text>
+<rect x="1920" y="600" width="140" height="80" rx="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="1990" y="644.0" text-anchor="middle">Envoyer la facture</text>
+<circle cx="2160" cy="640" r="18" fill="#fff" stroke="#222" stroke-width="4"/>
+<text x="2160" y="684.0" text-anchor="middle" font-size="11">Facture envoyée</text>
+<polyline points="320,280 320,288" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="296" y="288" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
+<text x="301" y="309.0" text-anchor="start" font-size="10">Irritant : saisie manuelle</text><text x="301" y="321.0" text-anchor="start" font-size="10">dans Excel</text>
+<polyline points="660,480 660,488" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="636" y="488" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
+<text x="641" y="503.0" text-anchor="start" font-size="10">Irritant : vérification</text><text x="641" y="515.0" text-anchor="start" font-size="10">manuelle du stock, ruptures</text><text x="641" y="527.0" text-anchor="start" font-size="10">découvertes trop tard</text>
+<polyline points="940,280 940,288" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="814" y="288" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
+<text x="819" y="309.0" text-anchor="start" font-size="10">Irritant : rappel du</text><text x="819" y="321.0" text-anchor="start" font-size="10">client, temps perdu</text>
+<polyline points="1680,592 1680,600" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="1656" y="546" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
+<text x="1661" y="567.0" text-anchor="start" font-size="10">Irritant : ressaisie de la</text><text x="1661" y="579.0" text-anchor="start" font-size="10">commande</text>
+<polyline points="1850,592 1850,600" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="1826" y="546" width="150" height="46" fill="#fdecea" stroke="#c0392b" stroke-width="1.2"/>
+<text x="1831" y="567.0" text-anchor="start" font-size="10">Irritant : facture tardive,</text><text x="1831" y="579.0" text-anchor="start" font-size="10">faite à la main</text>
 </g>
 </svg>

@@ -15,7 +15,7 @@ AtlasBoissons (Casablanca, 3 commerciaux, 1 entrepôt, environ 150 clients) gèr
 | Commercial | Saisit et suit les commandes, gère les ruptures avec le client |
 | Magasinier | Consulte le bon de livraison, prépare et valide la livraison |
 | Comptable | Contrôle et envoie les factures |
-| Responsable (direction) | Valide les commandes importantes, consulte le tableau de bord |
+| Responsable (direction) | Approuve les commandes importantes, consulte le tableau de bord |
 | Client | Reçoit les notifications, la livraison et la facture (pas d'accès direct en v1) |
 
 ## 3. Besoins fonctionnels
@@ -28,8 +28,9 @@ AtlasBoissons (Casablanca, 3 commerciaux, 1 entrepôt, environ 150 clients) gèr
 | BF04 | Générer le bon de livraison | Magasinier | Must | US08 |
 | BF05 | Valider la livraison (mise à jour du stock) | Magasinier | Must | US09, US10 |
 | BF06 | Générer la facture automatiquement | Comptable | Must | US11, US12 |
-| BF07 | Suivre l'état d'une commande | Commercial, client | Must | US13, US14 |
+| BF07 | Suivre l'état d'une commande (notification du client en option, US14 Could) | Commercial | Must | US13, US14 |
 | BF08 | Tableau de bord des ventes | Responsable | Should | US15 |
+| BF09 | Approuver les commandes au-dessus du seuil | Responsable | Must | US04 |
 
 Détail et critères d'acceptation : voir le [backlog](../backlog/user-stories.md).
 
@@ -55,9 +56,23 @@ Détail et critères d'acceptation : voir le [backlog](../backlog/user-stories.m
 | RG3 | Une commande dont le montant dépasse un **seuil** (hypothèse : 20 000 MAD) doit être validée par le responsable. |
 | RG4 | Le stock est décrémenté à la **validation de la livraison**, pas à la saisie. |
 | RG5 | Le stock disponible = stock physique − quantités réservées par des commandes enregistrées. |
-| RG6 | Une commande n'est modifiable ou annulable que tant qu'elle n'est pas « En préparation ». |
+| RG6 | Une commande n'est modifiable ou annulable que tant qu'elle n'est pas « En préparation ». Une commande confirmée puis modifiée repasse à « Enregistrée » et son bon de livraison est annulé. |
 | RG7 | La facture reprend les **quantités réellement livrées** et les prix de la commande. |
 | RG8 | Les prix, remises et taux de TVA sont paramétrés par article et par client (pas de saisie libre en v1). |
+
+### Statuts d'une commande
+
+| Statut | Signification | Statut suivant |
+|---|---|---|
+| Enregistrée | Saisie dans l'ERP, pas encore confirmée | Confirmée, À valider, Annulée |
+| À valider | Montant au-dessus du seuil, attente du responsable | Confirmée, Annulée |
+| Confirmée | Commande ferme, bon de livraison créé | En préparation, Enregistrée (modification), Annulée |
+| En préparation | Préparation commencée, commande non modifiable | Livrée |
+| Livrée | Livraison validée avec les quantités réelles | Facturée |
+| Facturée | Facture envoyée au client | (fin) |
+| Annulée | Abandon du client ou refus du responsable | (fin) |
+
+La facture a son propre statut : « Brouillon » à sa génération, puis « Envoyée ».
 
 ## 6. Contraintes et planning indicatif
 

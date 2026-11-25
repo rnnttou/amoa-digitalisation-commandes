@@ -6,8 +6,8 @@
 
 | MoSCoW (label Jira) | Stories | Points | Release |
 |---|---|---|---|
-| Must | 8 | 32 | MVP |
-| Should | 5 | 21 | Release-2 |
+| Must | 10 | 40 | MVP |
+| Should | 3 | 13 | Release-2 |
 | Could | 2 | 8 | Release-3 |
 | Won't | 1 | 8 | Hors-perimetre |
 | **Total** | **16** | **69** | |
@@ -21,13 +21,13 @@
 | US01 | E1 | Saisir une commande | BF01 | Must | 5 |
 | US02 | E1 | Modifier ou annuler une commande | BF01 | Should | 3 |
 | US03 | E1 | Consulter la fiche et l'historique d'un client | BF01 | Could | 3 |
-| US04 | E1 | Valider les commandes importantes | RG3 | Should | 5 |
+| US04 | E1 | Valider les commandes importantes | BF09 | Must | 5 |
 | US05 | E2 | Consulter le stock disponible | BF02 | Must | 3 |
 | US06 | E2 | Alerter en cas de stock insuffisant | BF03 | Must | 3 |
 | US07 | E2 | Proposer une alternative en cas de rupture | BF03 | Should | 5 |
 | US08 | E2 | Générer le bon de livraison | BF04 | Must | 5 |
 | US09 | E2 | Valider la livraison | BF05 | Must | 5 |
-| US10 | E2 | Enregistrer un écart de livraison | BF05 | Should | 3 |
+| US10 | E2 | Enregistrer un écart de livraison | BF05 | Must | 3 |
 | US11 | E3 | Générer la facture automatiquement | BF06 | Must | 5 |
 | US12 | E3 | Contrôler et envoyer la facture | BF06 | Must | 3 |
 | US13 | E3 | Suivre l'état d'une commande | BF07 | Must | 3 |
@@ -46,7 +46,7 @@ _Saisie, modification, validation et suivi des commandes clients._
 > En tant que **commercial**, je veux **saisir la commande d'un client dans l'ERP** afin de **ne plus la ressaisir ailleurs**.
 
 - **Critère 1** : Étant donné un client existant, quand je sélectionne des articles et des quantités puis valide, alors la commande est enregistrée avec un numéro unique.
-- **Critère 2** : Étant donné un article en stock insuffisant, quand je l'ajoute, alors un message d'alerte s'affiche.
+- **Critère 2** : Étant donné une commande « Enregistrée » avec un stock suffisant, quand je la confirme, alors elle passe à « Confirmée », ou à « À valider » si son montant dépasse le seuil (RG3).
 
 ### US02 — Modifier ou annuler une commande (Should)
 
@@ -54,7 +54,7 @@ _Saisie, modification, validation et suivi des commandes clients._
 
 > En tant que **commercial**, je veux **modifier ou annuler une commande tant qu'elle n'est pas en préparation** afin de **corriger une erreur sans repasser par Excel**.
 
-- **Critère 1** : Étant donné une commande au statut « Enregistrée », quand je change une quantité, alors le total et la vérification de stock sont recalculés.
+- **Critère 1** : Étant donné une commande « Enregistrée » ou « Confirmée », quand je change une quantité, alors le total et le stock sont recalculés, le bon de livraison éventuel est annulé et la commande repasse à « Enregistrée ».
 - **Critère 2** : Étant donné une commande « En préparation », quand je tente de la modifier, alors le système refuse et affiche le motif.
 
 ### US03 — Consulter la fiche et l'historique d'un client (Could)
@@ -66,14 +66,14 @@ _Saisie, modification, validation et suivi des commandes clients._
 - **Critère 1** : Étant donné un client sélectionné, quand j'ouvre sa fiche, alors je vois ses coordonnées et ses 20 dernières commandes.
 - **Critère 2** : Étant donné une ancienne commande, quand je clique sur « Dupliquer », alors un nouveau brouillon est créé avec les mêmes lignes.
 
-### US04 — Valider les commandes importantes (Should)
+### US04 — Valider les commandes importantes (Must)
 
-**Épic :** Gestion des commandes · **Besoin :** RG3 · **Points :** 5 · **Label :** Should
+**Épic :** Gestion des commandes · **Besoin :** BF09 · **Points :** 5 · **Label :** Must
 
 > En tant que **responsable**, je veux **valider les commandes dépassant un montant seuil** afin de **maîtriser les risques commerciaux et financiers**.
 
-- **Critère 1** : Étant donné une commande supérieure au seuil défini, quand le commercial valide la saisie, alors elle passe en « À valider » et le responsable est notifié.
-- **Critère 2** : Étant donné une commande « À valider », quand le responsable l'approuve ou la refuse avec un motif, alors le statut est mis à jour et le commercial est informé.
+- **Critère 1** : Étant donné une commande supérieure au seuil défini, quand le commercial la confirme, alors elle passe en « À valider » et le responsable est notifié.
+- **Critère 2** : Étant donné une commande « À valider », quand le responsable l'approuve ou la refuse avec un motif, alors elle passe à « Confirmée » ou « Annulée » et le commercial est informé.
 
 ### US16 — Passer commande en ligne (portail client) (Won't)
 
@@ -104,6 +104,7 @@ _Stock en temps réel, alertes, bon de livraison et validation de livraison._
 
 - **Critère 1** : Étant donné une quantité supérieure au stock, quand je valide la ligne, alors une alerte indique la quantité disponible.
 - **Critère 2** : Étant donné une alerte affichée, quand je choisis de réduire la quantité ou d'accepter un reliquat, alors la commande est enregistrée avec ce choix.
+- **Critère 3** : Étant donné un client qui refuse l'ajustement, quand j'abandonne la commande, alors elle passe à « Annulée ».
 
 ### US07 — Proposer une alternative en cas de rupture (Should)
 
@@ -120,8 +121,9 @@ _Stock en temps réel, alertes, bon de livraison et validation de livraison._
 
 > En tant que **magasinier**, je veux **recevoir automatiquement un bon de livraison pour chaque commande confirmée** afin de **préparer la commande sans fichier Excel**.
 
-- **Critère 1** : Étant donné une commande confirmée avec stock suffisant, quand elle est enregistrée, alors un bon de livraison numéroté est créé.
+- **Critère 1** : Étant donné une commande avec stock suffisant, quand elle passe à « Confirmée », alors un bon de livraison numéroté est créé.
 - **Critère 2** : Étant donné un bon de livraison, quand je l'imprime ou l'affiche sur tablette, alors il liste articles, quantités, client et adresse.
+- **Critère 3** : Étant donné un bon de livraison, quand je démarre la préparation, alors la commande passe à « En préparation » et n'est plus modifiable (RG6).
 
 ### US09 — Valider la livraison (Must)
 
@@ -132,9 +134,9 @@ _Stock en temps réel, alertes, bon de livraison et validation de livraison._
 - **Critère 1** : Étant donné un bon de livraison préparé, quand je valide la livraison, alors le statut passe à « Livrée » et le stock est décrémenté.
 - **Critère 2** : Étant donné une livraison validée, quand le système la traite, alors la facture est générée sans nouvelle saisie.
 
-### US10 — Enregistrer un écart de livraison (Should)
+### US10 — Enregistrer un écart de livraison (Must)
 
-**Épic :** Livraison et stock · **Besoin :** BF05 · **Points :** 3 · **Label :** Should
+**Épic :** Livraison et stock · **Besoin :** BF05 · **Points :** 3 · **Label :** Must
 
 > En tant que **magasinier**, je veux **saisir les quantités réellement livrées en cas d'écart** afin de **facturer ce qui a vraiment été livré**.
 
@@ -161,13 +163,13 @@ _Facture automatique, contrôle comptable, notifications et tableau de bord._
 > En tant que **comptable**, je veux **contrôler la facture générée puis l'envoyer au client depuis l'ERP** afin de **garantir l'exactitude avant envoi**.
 
 - **Critère 1** : Étant donné une facture générée, quand je l'ouvre, alors je peux la corriger ou la valider avant envoi.
-- **Critère 2** : Étant donné une facture validée, quand je l'envoie, alors le client la reçoit par e-mail en PDF et le statut devient « Envoyée ».
+- **Critère 2** : Étant donné une facture validée, quand je l'envoie, alors le client la reçoit par e-mail en PDF, la facture est marquée « Envoyée » et la commande passe à « Facturée ».
 
 ### US13 — Suivre l'état d'une commande (Must)
 
 **Épic :** Facturation et suivi · **Besoin :** BF07 · **Points :** 3 · **Label :** Must
 
-> En tant que **commercial**, je veux **voir à tout moment l'état d'une commande (enregistrée, en préparation, livrée, facturée)** afin de **renseigner le client sans appeler le magasin**.
+> En tant que **commercial**, je veux **voir à tout moment l'état d'une commande (enregistrée, à valider, confirmée, en préparation, livrée, facturée ou annulée)** afin de **renseigner le client sans appeler le magasin**.
 
 - **Critère 1** : Étant donné une commande, quand j'ouvre son détail, alors son statut et l'historique daté des changements s'affichent.
 - **Critère 2** : Étant donné une liste de commandes, quand je filtre par statut ou par client, alors seules les commandes correspondantes apparaissent.

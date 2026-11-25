@@ -5,7 +5,7 @@ Exports images : [as-is.png](../bpmn/img/as-is.png) · [to-be.png](../bpmn/img/t
 
 ## 1. Processus AS-IS (situation actuelle)
 
-Pool « AtlasBoissons » avec 4 couloirs : Client, Commercial, Magasinier, Comptable. Les annotations rouges signalent les tâches problématiques.
+Deux pools : le **Client**, externe à l'entreprise (boîte noire), et **AtlasBoissons** avec 3 couloirs (Commercial, Magasinier, Comptable). Les échanges avec le client sont des flux de messages (pointillés). Les annotations rouges signalent les tâches problématiques.
 
 ![AS-IS](../bpmn/img/as-is.png)
 
@@ -23,7 +23,9 @@ Pool « AtlasBoissons » avec 4 couloirs : Client, Commercial, Magasinier, Compt
 
 ## 2. Processus TO-BE (cible)
 
-Même pool, avec un couloir supplémentaire **ERP** qui exécute les tâches répétitives.
+Mêmes pools, avec deux couloirs supplémentaires : **ERP**, qui exécute les tâches répétitives, et **Responsable**, qui approuve les commandes dont le montant dépasse le seuil (RG3).
+
+**Décisions du processus :** stock suffisant ? (sinon le client accepte un ajustement ou la commande est annulée), puis montant supérieur au seuil ? (approbation ou refus). Le bon de livraison n'est créé qu'après confirmation de la commande.
 
 ![TO-BE](../bpmn/img/to-be.png)
 
@@ -35,11 +37,11 @@ Même pool, avec un couloir supplémentaire **ERP** qui exécute les tâches ré
 
 | Irritant | Solution TO-BE | Besoin (cahier des charges) | Stories |
 |---|---|---|---|
-| I2, I5 | Saisie unique dans l'ERP | BF01 | US01, US02, US03 |
+| I1 | Chaque commande est saisie dans l'ERP, avec un numéro unique et l'historique du client | BF01 | US01, US03 |
+| I2, I5 | Saisie unique et bon de livraison généré : plus de fichier à envoyer ni de ressaisie | BF01, BF04 | US01, US02, US08 |
 | I3 | Stock en temps réel | BF02 | US05 |
-| I4 | Alerte automatique en cas de rupture | BF03 | US06, US07 |
-| I1 | Bon de livraison généré par l'ERP | BF04 | US08 |
-| I3, I5 | Validation de livraison qui met le stock à jour | BF05 | US09, US10 |
-| I6 | Facture générée automatiquement | BF06 | US11, US12 |
-| I7 | Suivi de l'état d'une commande | BF07 | US13, US14 |
+| I4 | Alerte immédiate en cas de rupture, avec ajustement ou annulation | BF03 | US06, US07 |
+| I6 | Validation de la livraison qui met le stock à jour et génère la facture | BF05, BF06 | US09, US10, US11, US12 |
+| I7 | Suivi de l'état d'une commande (notification du client en option) | BF07 | US13, US14 |
 | Pilotage | Tableau de bord | BF08 | US15 |
+| Maîtrise du risque | Approbation des commandes au-dessus du seuil | BF09 | US04 |

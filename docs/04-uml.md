@@ -31,16 +31,23 @@ flowchart LR
 sequenceDiagram
   actor C as Commercial
   participant E as ERP
+  actor R as Responsable
   actor M as Magasinier
   actor K as Comptable
   C->>E: Saisir la commande
   E->>E: Vérifier le stock
   alt Stock insuffisant
     E-->>C: Alerte rupture
-    C->>E: Ajuster la commande
+    C->>E: Ajuster ou annuler la commande
+  end
+  C->>E: Confirmer la commande
+  opt Montant au-dessus du seuil
+    E-->>R: Demande d'approbation
+    R->>E: Approuver (un refus annule la commande)
   end
   E-->>M: Bon de livraison
-  M->>E: Valider la livraison
+  M->>E: Démarrer la préparation
+  M->>E: Valider la livraison (quantités réelles)
   E->>E: Mettre à jour le stock
   E-->>K: Facture générée
   K->>E: Contrôler et envoyer
@@ -67,12 +74,22 @@ classDiagram
 
 ```mermaid
 stateDiagram-v2
+  state "Enregistrée" as Enregistree
+  state "À valider" as AValider
+  state "Confirmée" as Confirmee
+  state "En préparation" as EnPreparation
+  state "Livrée" as Livree
+  state "Facturée" as Facturee
+  state "Annulée" as Annulee
   [*] --> Enregistree
-  Enregistree --> AValider: Montant au-dessus du seuil
-  AValider --> Enregistree: Approuvée
+  Enregistree --> AValider: Confirmation, montant au-dessus du seuil
+  Enregistree --> Confirmee: Confirmation
+  AValider --> Confirmee: Approuvée
   AValider --> Annulee: Refusée
-  Enregistree --> EnPreparation: Bon de livraison créé
+  Confirmee --> Enregistree: Modification
+  Confirmee --> EnPreparation: Préparation démarrée
   Enregistree --> Annulee: Annulation
+  Confirmee --> Annulee: Annulation
   EnPreparation --> Livree: Livraison validée
   Livree --> Facturee: Facture envoyée
   Facturee --> [*]

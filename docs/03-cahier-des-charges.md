@@ -88,4 +88,4 @@ La facture a son propre statut : « Brouillon » à sa génération, puis « Env
 
 ## 7. Recette
 
-Les critères d'acceptation de chaque story servent de scénarios de test. Le MVP est accepté lorsque toutes les stories *Must* sont recettées et qu'une semaine de pilote s'est déroulée sans anomalie bloquante.
+Les critères d'acceptation de chaque story servent de scénarios de test, détaillés dans le [cahier de recette](05-cahier-de-recette.md). Le MVP est accepté lorsque toutes les stories *Must* sont recettées et qu'une semaine de pilote s'est déroulée sans anomalie bloquante.
